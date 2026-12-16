@@ -1,6 +1,78 @@
 @import "tailwindcss";
-
 body {
-  background: #f3f7f4;
-  color: #142b22;
+  font:
+    14px/1.5 Inter,
+    sans-serif;
+  color: #191d31;
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+button {
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+button:focus-visible {
+  outline: 3px solid #ae96ff;
+  outline-offset: 2px;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 9px;
+  height: 44px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.primary {
+  background: #7046ee;
+  color: white;
+  box-shadow: 0 2px 4px #4428a51c;
+}
+.primary:hover:enabled {
+  background: #6035dc;
+}
+.secondary {
+  border: 1px solid #dce0ea;
+  color: #373c50;
+  box-shadow: 0 1px 2px #21244108;
+}
+.secondary:hover:enabled,
+.icon:hover:enabled {
+  background: #f4f1ff;
+  color: #6940e6;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 34px;
+  border-radius: 6px;
+}
+.workspace {
+  background-color: #f5f6fa;
+  background-image: radial-gradient(#dfe2ec 0.85px, transparent 0.95px);
+  background-size: 18px 18px;
+}
+.upload {
+  background: white;
+  width: min(570px, 100%);
+  padding: clamp(24px, 5vh, 52px) 12px;
+  border: 2px dashed #c4b7f8;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px #23204906;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.upload.over {
+  background: #f3efff;
+  border-color: #7046ee;
 }

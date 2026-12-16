@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 166" fill="none">
+<defs>
+<linearGradient id="ink" x2="0" y2="1"><stop stop-color="#a899ff"/><stop offset=".38" stop-color="#805bf9"/><stop offset="1" stop-color="#532aca"/></linearGradient>
+<linearGradient id="paper" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f5f3ff"/></linearGradient>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#4933ae" flood-opacity=".14"/></filter>
+</defs>
+<ellipse cx="120" cy="85" rx="95" ry="65" fill="#f6f3ff"/>
+<g fill="#ac94ff"><path d="M37 40q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11M185 12q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M202 107q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11"/><circle cx="51" cy="122" r="3"/><circle cx="213" cy="80" r="2"/><circle cx="67" cy="19" r="2"/></g>
+<rect x="67" y="28" width="93" height="115" rx="9" transform="rotate(-13 114 85)" fill="#ded5ff" stroke="#cbbaff"/>
+<g filter="url(#shadow)" transform="rotate(6 120 80)">
+<path d="M82 15h56l29 29v91q0 9-9 9H82q-9 0-9-9V24q0-9 9-9Z" fill="url(#paper)" stroke="#c3b2ff" stroke-width="1.6"/>
+<path d="M138 15v21q0 8 8 8h21" fill="#d7cbff"/>
+<path d="M90 48h32M90 62h57M90 76h45M90 121h59" stroke="#d6cdff" stroke-width="5" stroke-linecap="round"/>
+<path d="M85 113c22-13 32-39 19-26-12 12-18 38-2 20s-2 12 11 0 1 7 15-3" stroke="#7951f5" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+<g transform="translate(129 116) rotate(-49)" filter="url(#shadow)">
+<path d="M0 0l24-10v20Z" fill="#e2daff" stroke="#997ef2"/><path d="M0 0l10-4v8Z" fill="#522ebd"/>
+<rect x="22" y="-10" width="78" height="20" rx="4" fill="url(#ink)"/>
+<path d="M30-10v20M87-10v20" stroke="white" stroke-width="3"/>
+<path d="M54-5h27" stroke="white" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
+</g></svg>

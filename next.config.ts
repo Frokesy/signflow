@@ -1,14 +1,14 @@
-import type { NextConfig } from "next";
-
-const config: NextConfig = {
-  async headers() {
-    return [
-      {
-        source: "/sw.js",
-        headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
-      },
-    ];
-  },
-};
-
+import { cpSync } from "node:fs";
+for (const path of [
+  "build/pdf.worker.min.mjs",
+  "cmaps",
+  "standard_fonts",
+  "wasm",
+  "iccs",
+]) {
+  cpSync("node_modules/pdfjs-dist/" + path, "public/pdfjs/" + path, {
+    recursive: true,
+  });
+}
+const config = { devIndicators: false };
 export default config;
