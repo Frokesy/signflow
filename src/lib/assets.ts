@@ -35,3 +35,17 @@ export function lettering(
   ctx.fillText(value, 180, 350, 2800);
   return capture(canvas, date);
 }
+
+// Keep the same baseline and font size when a name is edited.
+export function plainText(text: string) {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d")!;
+  const font = "72px Inter, sans-serif";
+  ctx.font = font;
+  canvas.width = Math.ceil(ctx.measureText(text).width) + 20;
+  canvas.height = 108;
+  ctx.font = font;
+  ctx.fillStyle = "#151821";
+  ctx.fillText(text, 10, 80);
+  return { text, png: canvas.toDataURL(), ratio: canvas.width / canvas.height };
+}

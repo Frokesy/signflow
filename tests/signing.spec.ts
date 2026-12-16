@@ -111,3 +111,26 @@ test("draw, reuse, resize and import signatures", async ({ page }) => {
   await page.getByText("Save signature").click();
   await expect(saved).toHaveCount(2);
 });
+
+test("add and edit a printed name, then export without a signature", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByText("Try a sample PDF").click();
+  await page.getByRole("button", { name: "Add Text" }).click();
+  await page.getByRole("textbox").fill("Alex");
+  await page.getByText("Place Text").click();
+  await page.getByTitle("Edit text").click();
+  await page.getByRole("textbox").fill("Alex Smith");
+  await page.getByText("Save Changes").click();
+  await expect(page.locator("[data-stamp]")).toHaveAttribute(
+    "aria-label",
+    "Alex Smith",
+  );
+  const pending = page.waitForEvent("download");
+  await page.getByText("Download Signed PDF").click();
+  const pdf = await PDFDocument.load(
+    await readFile(await (await pending).path()),
+  );
+  expect(pdf.getPage(0).node.Resources()?.toString()).toContain("/Image");
+});

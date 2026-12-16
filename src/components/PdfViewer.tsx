@@ -9,6 +9,7 @@ type Props = {
   selected?: number;
   select: (id?: number) => void;
   update: (stamp: Stamp) => void;
+  edit: (stamp: Stamp) => void;
   remove: (id: number) => void;
   drop: (e: React.DragEvent) => void;
   fail: () => void;
@@ -20,6 +21,7 @@ export default function PdfViewer({
   selected,
   select,
   update,
+  edit,
   remove,
   drop,
   fail,
@@ -58,6 +60,7 @@ export default function PdfViewer({
         .map((s) => (
           <DraggableOverlay
             key={s.id}
+            edit={() => edit(s)}
             stamp={s}
             selected={selected === s.id}
             select={() => select(s.id)}

@@ -3,6 +3,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import {
   Signature,
   CalendarDays,
+  Type,
   Plus,
   Minus,
   ChevronLeft,
@@ -28,8 +29,10 @@ import {
   type Asset,
   type Stamp,
 } from "@/lib/pdfExport";
-import { lettering } from "@/lib/assets";
+import TextModal from "@/components/TextModal";
+import { lettering, plainText } from "@/lib/assets";
 export default function Home() {
+  const [editor, setEditor] = useState<Stamp | "new">();
   const [file, setFile] = useState<DocumentFile>(),
     [page, setPage] = useState<PDFPageProxy>(),
     [zoom, setZoom] = useState<number | null>(1),
@@ -138,7 +141,9 @@ export default function Home() {
         ((e?.clientY ?? (bounds.top + bounds.bottom) / 2) - box.top) /
         box.height;
     const ratio = (asset.ratio * view.height) / view.width;
-    const w = Math.min(asset.date ? 0.19 : 0.25, ratio * 0.25),
+    const w = asset.text
+        ? Math.min(0.9, ratio * 0.9, (asset.ratio * 18) / view.width)
+        : Math.min(asset.date ? 0.19 : 0.25, ratio * 0.25),
       h = w / ratio,
       id = ++counter.current;
     setStamps((list) => [
@@ -276,6 +281,14 @@ export default function Home() {
             </button>
             <button
               className="btn secondary mt-3 w-full"
+              disabled={!file || busy}
+              onClick={() => setEditor("new")}
+            >
+              <Type size={18} />
+              Add Text
+            </button>
+            <button
+              className="btn secondary mt-3 w-full"
               disabled={!file}
               onClick={() =>
                 place(
@@ -390,6 +403,7 @@ export default function Home() {
               stamps={stamps}
               selected={selected}
               select={select}
+              edit={setEditor}
               fail={fail}
               update={(s) =>
                 setStamps((list) => list.map((v) => (v.id === s.id ? s : v)))
@@ -443,6 +457,29 @@ export default function Home() {
             <X size={18} />
           </button>
         </div>
+      )}
+      {editor && (
+        <TextModal
+          initial={editor === "new" ? undefined : editor.text}
+          close={() => setEditor(undefined)}
+          save={(value) => {
+            if (!view) return;
+            const asset = plainText(value);
+            if (editor === "new") place(asset);
+            else {
+              const ratio = (asset.ratio * view.height) / view.width;
+              const w = Math.min(1, editor.h * ratio);
+              setStamps((list) =>
+                list.map((s) =>
+                  s.id === editor.id
+                    ? { ...s, ...asset, w, h: w / ratio, x: clamp(s.x, 1 - w) }
+                    : s,
+                ),
+              );
+            }
+            setEditor(undefined);
+          }}
+        />
       )}
       {modal && (
         <SignatureModal

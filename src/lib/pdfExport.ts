@@ -1,6 +1,11 @@
 import { PDFDocument, degrees, type PDFImage } from "pdf-lib";
 import type { PDFDocumentProxy } from "pdfjs-dist";
-export type Asset = { png: string; ratio: number; date?: boolean };
+export type Asset = {
+  png: string;
+  ratio: number;
+  date?: boolean;
+  text?: string;
+};
 export type Stamp = Asset & {
   page: number;
   id: number;

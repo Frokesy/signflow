@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { X, Pencil } from "lucide-react";
 import type { Stamp } from "@/lib/pdfExport";
 export const clamp = (n: number, max: number) => Math.min(max, Math.max(0, n));
 export default function DraggableOverlay({
@@ -6,12 +6,14 @@ export default function DraggableOverlay({
   selected,
   select,
   update,
+  edit,
   remove,
 }: {
   stamp: Stamp;
   selected: boolean;
   select: () => void;
   update: (s: Stamp) => void;
+  edit: () => void;
   remove: () => void;
 }) {
   function start(e: React.PointerEvent<HTMLDivElement>) {
@@ -48,6 +50,8 @@ export default function DraggableOverlay({
   return (
     <div
       data-stamp
+      aria-label={s.text}
+      onDoubleClick={s.text ? edit : undefined}
       className={
         "absolute touch-none cursor-move bg-contain bg-center bg-no-repeat " +
         (selected ? "z-10 outline-2 outline-violet-500" : "")
@@ -63,6 +67,16 @@ export default function DraggableOverlay({
     >
       {selected && (
         <>
+          {s.text && (
+            <button
+              title="Edit text"
+              className="absolute -left-3 -top-3 rounded-full bg-violet-600 p-1 text-white"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={edit}
+            >
+              <Pencil size={14} />
+            </button>
+          )}
           <button
             title="Delete stamp"
             className="absolute -right-3 -top-3 rounded-full bg-violet-600 p-1 text-white"
